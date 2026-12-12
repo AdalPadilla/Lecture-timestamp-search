@@ -1,0 +1,35 @@
+formal definition of a computational problem | ZA-tUyM_y7s | 03:04 | 05:38
+birthday problem | ZA-tUyM_y7s | 06:00 | 07:50
+birthday problem | ZA-tUyM_y7s | 10:58 | 13:42
+what is an algorithm | ZA-tUyM_y7s | 08:56 | 10:58
+inductive hypothesis | ZA-tUyM_y7s | 17:47 | 20:33
+inductive hypothesis | ZA-tUyM_y7s | 21:30 | 24:45
+why not just time the program on a computer | ZA-tUyM_y7s | 26:05 | 28:10
+big O omega and theta | ZA-tUyM_y7s | 30:45 | 31:48
+how running time grows with input size | ZA-tUyM_y7s | 31:48 | 36:31
+word RAM | ZA-tUyM_y7s | 37:01 | 39:06
+how much memory a 32-bit computer can address | ZA-tUyM_y7s | 39:40 | 41:14
+what topics the course covers | ZA-tUyM_y7s | 44:32 | 45:38
+declarative knowledge and imperative knowledge | xAcTmDO6NTI | 05:00 | 06:00
+finding a square root by repeated guessing | xAcTmDO6NTI | 06:00 | 08:04
+computer only does what you tell it to do | xAcTmDO6NTI | 09:06 | 10:30
+arithmetic logic unit | xAcTmDO6NTI | 11:39 | 14:16
+static semantic error | xAcTmDO6NTI | 17:21 | 18:21
+static semantic error | xAcTmDO6NTI | 19:20 | 19:56
+what types do numbers and booleans have in Python | xAcTmDO6NTI | 24:42 | 26:07
+floor division and remainder operators | xAcTmDO6NTI | 37:27 | 38:30
+binding a name to a value versus math equals | xAcTmDO6NTI | 41:32 | 45:09
+swap the values of two variables | xAcTmDO6NTI | 56:35 | 61:10
+Python Tutor | xAcTmDO6NTI | 55:20 | 56:55
+how many numbers can you count on your fingers | F0WoVEr0-44 | 03:52 | 05:24
+why computers use zeros and ones | F0WoVEr0-44 | 05:24 | 06:28
+ASCII | F0WoVEr0-44 | 11:08 | 14:14
+ASCII | F0WoVEr0-44 | 16:30 | 17:22
+accented characters and emoji | F0WoVEr0-44 | 15:47 | 18:24
+RGB | F0WoVEr0-44 | 19:20 | 21:33
+frames per second | F0WoVEr0-44 | 22:05 | 23:06
+searching a phonebook by splitting it in half | F0WoVEr0-44 | 25:42 | 27:15
+pseudocode | F0WoVEr0-44 | 29:22 | 30:53
+Boolean expression | F0WoVEr0-44 | 31:56 | 32:27
+Boolean expression | F0WoVEr0-44 | 49:31 | 50:03
+making your own function in Scratch | F0WoVEr0-44 | 62:31 | 65:02

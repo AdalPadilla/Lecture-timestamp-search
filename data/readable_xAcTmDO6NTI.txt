@@ -1,0 +1,1364 @@
+[00:16] ANA BELL: All right, so welcome to the first lecture of 6.100L.
+[00:21] That's our new number.
+[00:23] My name is Ana Bell.
+[00:24] That's two separate names, first name Ana,
+[00:26] last name Bell-- super confusing.
+[00:28] But I've been a lecturer here in the EECS Department
+[00:31] for probably almost 10 years now.
+[00:33] And I've been doing the intro course for a while.
+[00:36] I'm really happy to be teaching this full semester version
+[00:39] of 6.100A.
+[00:41] So today what we're going to do is go over
+[00:45] a little bit of course administrative information,
+[00:48] and then we'll dive right into some thoughts
+[00:50] about computers, high level how they work.
+[00:53] And then we'll start going into some Python basics.
+[00:56] So we're going to get coding right away.
+[00:59] So I highly encourage you, since you're in this class,
+[01:01] to download the lecture slides beforehand,
+[01:04] to take notes, and run code when I do.
+[01:08] Some of the lectures are interactive.
+[01:10] And we'll have breaks, so there'll
+[01:12] be a place where you can take a break
+[01:14] to actually do some coding.
+[01:16] And that's important--
+[01:18] I call them "you try it" breaks.
+[01:19] That's important to make sure that you're actually
+[01:21] practicing what we are learning right at this time.
+[01:24] The main idea for lectures is, yes, I will do some teaching,
+[01:28] but there will also be opportunities
+[01:29] for questions and for you guys to try some programming
+[01:33] right on the spot.
+[01:35] Even if you don't finish writing a program
+[01:36] that we start talking about, I will finish it,
+[01:39] and we can all talk about it together.
+[01:41] And I'll show you some pitfalls and things like that.
+[01:46] There will be lots of opportunities
+[01:47] to practice in this class at various degrees of granularity.
+[01:52] And then there's also lots of opportunities
+[01:54] that I have in the handouts to do extra practice
+[01:58] at home and through a bunch of different resources as well.
+[02:02] The reason why I stress participation and practice is
+[02:05] because part of the reason you're here is you
+[02:08] want to learn how to program.
+[02:10] You don't know how to program yet.
+[02:12] And programming is actually a skill.
+[02:14] it's like math or reading.
+[02:16] It's something that you have to practice.
+[02:18] You can't just watch me type in a bunch of lines of code
+[02:21] And then when it comes time to do the quiz,
+[02:23] you automatically know how to do it.
+[02:25] You need to do it often, more and more so that it
+[02:29] becomes sort of second nature.
+[02:32] So the three big things you'll get out of this class are
+[02:35] knowledge of concepts, obviously--
+[02:37] we're going to learn some computer science ideas--
+[02:39] programming skill, and problem solving--
+[02:43] problem solving skills.
+[02:45] Lectures and exams basically help you
+[02:48] with your knowledge of-- test your knowledge of concepts
+[02:50] and help you get knowledge of concepts.
+[02:52] Finger exercises give you the programming skills.
+[02:56] And the problem sets help you with problem solving.
+[02:59] Basically, if you're given an English version of-- a problem
+[03:04] in English, how do you go from that
+[03:07] to thinking about what computer science concepts can I apply?
+[03:10] And then after that, how do I take those computer science
+[03:14] concepts and actually do the programming?
+[03:17] So what are some topics we'll be covering?
+[03:20] We will be, at the core of it, learning
+[03:23] computational thinking.
+[03:24] So in the future, when you encounter a problem,
+[03:28] your first thought shouldn't be, How do I mathematically
+[03:31] solve this? or, How do I brute force
+[03:34] or manually solve this problem?
+[03:35] How can I apply computation to help me solve this problem?
+[03:39] And throughout these lectures, you're
+[03:40] going to see some examples of us applying computation
+[03:44] to a problem you might have already seen and maybe
+[03:46] solved mathematically, which is pretty cool.
+[03:51] Obviously, to get that, we're going
+[03:52] to learn the Python programming language.
+[03:54] Once we get the basics, we're going
+[03:56] to see how we can start to structure our code
+[03:59] to look a little bit better so we don't just
+[04:01] have a bunch of code dumped in a file.
+[04:04] We're going to start to organize our code
+[04:06] and see how we can make it neat, readable, and modular.
+[04:11] And then towards the--
+[04:14] not in this lecture but in a couple of lectures
+[04:16] and as a theme throughout this class,
+[04:19] we're going to look at some algorithms.
+[04:20] They're not super complicated, but they're
+[04:23] kind of the base algorithms for a bunch of algorithms
+[04:26] you might see in the future if you
+[04:28] decide to take more CS classes.
+[04:30] Lastly, towards the end of the class,
+[04:32] we're going to see algorithmic complexity, which basically
+[04:34] means we're going to start asking or trying to answer
+[04:37] the question, how do we know the programs
+[04:40] we write are efficient?
+[04:42] We can write programs, but how do we know that they're fast,
+[04:44] and how do we know that they don't take up
+[04:47] all the memory in the computer?
+[04:48] So things like that, comparing different algorithms
+[04:51] that do the same thing against each other.
+[04:55] So if there's no questions--
+[04:58] again, as I said, a bunch of this information
+[05:00] is already in the handout plus more--
+[05:02] we can begin.
+[05:05] OK, so let's start by talking about knowledge.
+[05:11] Declarative knowledge is a statement of fact,
+[05:14] and a lot of us probably in math and in the past
+[05:17] have worked with declarative knowledge.
+[05:19] But this is not how computer science, this is not
+[05:21] how this class works.
+[05:23] In computer science what we do is we
+[05:25] work with imperative knowledge, which is basically a recipe,
+[05:28] how to do something.
+[05:30] And when we're programming, all we're doing
+[05:33] is writing a recipe for the computer to do something.
+[05:35] That's it.
+[05:37] So here's a numerical example.
+[05:40] The first statement is a declarative statement.
+[05:44] The square root of a number x is y such that y times y
+[05:47] is equal to x.
+[05:47] There are many possible values for x and y
+[05:50] that this statement can be true, right?
+[05:53] But if we gave that statement to a computer,
+[05:55] it wouldn't know what to do with it.
+[05:57] What we need to do is tell the computer
+[06:00] how to find the square root of a number
+[06:03] and then tell us what the square root of that number is.
+[06:06] And so the computer then needs a recipe.
+[06:09] So the recipe, a really simple one
+[06:11] for finding the square root of a number,
+[06:13] is steps one, two, three.
+[06:15] So what we do is-- let's say we want
+[06:17] to find the square root of 16.
+[06:20] We obviously know it's four, but the computer doesn't.
+[06:23] And so we give it an initial guess.
+[06:25] Let's say the guess is three.
+[06:27] How do we go from there?
+[06:29] So the steps we follow--
+[06:30] step one, if 3 times 3, 9, is close enough to 16,
+[06:35] we can stop.
+[06:37] It's not really close enough for me.
+[06:39] So let's keep going.
+[06:41] Step two-- otherwise, we're going
+[06:44] to make a new guess by averaging g,
+[06:46] which is our original guess, 3, and x
+[06:50] over g, which is 16 over 3.
+[06:52] 16 was the square root we wanted to find.
+[06:54] So our next guess is 4.17.
+[06:58] OK, using the new guess, repeat the process
+[07:01] until we are close enough.
+[07:02] So we go back to step one.
+[07:03] That's the first part of the process.
+[07:05] We find guess squared.
+[07:07] 4.17 squared is 17.36.
+[07:10] So now we say, is that close enough?
+[07:13] Not really.
+[07:14] It's not.
+[07:14] It's 17.
+[07:15] It's not really even close to 16.
+[07:17] So let's do it again.
+[07:19] We make a new guess by averaging 4.17 and 16 divided by 4.17.
+[07:26] That gives us our new guess, 4.0035.
+[07:30] OK, next step, using the new guess, we repeat the process.
+[07:34] So 4.0035 squared is 16.277--
+[07:38] .0277.
+[07:40] Is that close enough to x?
+[07:42] Yeah, I could be happy with this.
+[07:44] I could stop there because we're within sort of plus/minus 1.
+[07:47] So I'm OK with that.
+[07:49] But if we want it to be within plus or minus 1 times 10
+[07:52] to the negative 6 or 7 or something like that,
+[07:55] then we would continue the process.
+[07:58] So really what we had there is an algorithm.
+[08:01] It's a sequence of steps--
+[08:03] step one, step two, step three.
+[08:04] There's some sort of flow of control.
+[08:07] We had a place where we said if the guess is close enough,
+[08:12] then we can stop.
+[08:13] Otherwise, we do something else.
+[08:15] We had another flow of control where
+[08:17] we said repeat this thing.
+[08:19] So we're kind of not going linearly,
+[08:21] but we're changing the flow.
+[08:23] And then lastly is a way to stop.
+[08:25] We don't want the algorithm to go on forever.
+[08:27] We would like to stop at some point.
+[08:29] And this stopping point, I was kind of vague about it.
+[08:32] But it could be when we were within plus or minus 1
+[08:35] of the actual answer.
+[08:39] And so recipes are basically algorithms, right?
+[08:44] My grandmother was basically teaching algorithms
+[08:47] when she would teach me to bake a cake.
+[08:52] She didn't call it that, but she was really.
+[08:55] And so even recipes have that same structure.
+[08:58] There's a sequence of steps.
+[08:59] There's a flow of control.
+[09:00] Like, if you don't have egg, use egg substitute.
+[09:03] Or repeat sticking a toothpick to see
+[09:06] if it comes out clean every minute or something like that.
+[09:09] And then there's a way to stop.
+[09:12] When the toothpick comes out clean,
+[09:13] you take it out of the oven, and you eat it.
+[09:16] And so computers are machines that execute these algorithms.
+[09:19] They're actually dumb.
+[09:22] Computers are not very smart.
+[09:24] They don't make decisions on their own.
+[09:26] They just follow these sequences of steps
+[09:28] that we told them to do.
+[09:30] Computers are good at storing lots and lots of data.
+[09:35] We can't really do that, but computers
+[09:36] can store gigabytes of storage, terabytes even.
+[09:40] And computers can do operations really,
+[09:42] really quickly, which is something we can't do.
+[09:44] They're good at those two things,
+[09:46] but they're not very smart.
+[09:47] They can't make decisions unless they're
+[09:49] told to make the decisions.
+[09:54] So really, the computer only does what you tell it to do.
+[09:59] And that's one of the big ideas that I want you to come away
+[10:02] from this lecture with.
+[10:05] Computer only does what you tell it to do.
+[10:07] The sequences of steps that you tell it to do,
+[10:09] that's the only thing it follows.
+[10:12] So a little brief history just to make you appreciate
+[10:15] programming, Python programming language before we actually get
+[10:19] started with it is--
+[10:22] so before the 1940s, we had these things
+[10:24] called fixed program computers.
+[10:27] A pocket calculator as an example of that.
+[10:29] Every button was an operation.
+[10:33] In the little screen, you could use parentheses
+[10:36] to put a bunch of different operations together,
+[10:38] but there was no way to store all these operations together
+[10:41] to later put in different inputs for that same sequence
+[10:46] of operations.
+[10:46] You had to input it every single-- input those sequences
+[10:49] of operations every single time.
+[10:52] After the 1940s, stored programs computers came into play.
+[10:57] And they were able to store instructions to do things
+[11:03] as data.
+[11:06] And there was a special program called an interpreter that
+[11:09] executed these instructions.
+[11:10] It knew how to follow simple sequences of steps.
+[11:14] When the program told it to go to a different location,
+[11:17] it did.
+[11:18] So it was basically executing these instructions.
+[11:23] And the instructions that it did were arithmetic and logical,
+[11:28] so addition, subtraction, things like that;
+[11:30] simple tests like checking for equality between two values;
+[11:34] and moving data, so taking this value
+[11:36] and putting it at a different memory location.
+[11:39] So I just wanted to give you a really brief overview,
+[11:41] and this is not super accurate, but it gives you
+[11:44] a sense of how exactly things happen
+[11:47] low level in the computer.
+[11:50] So the computer basically has memory,
+[11:52] where things are stored.
+[11:54] It has an arithmetic logic unit that does operations.
+[11:57] It knows how to add things, subtract things, multiply
+[12:00] things, compare things.
+[12:01] And then it has the control unit, where
+[12:03] this program counter is set.
+[12:06] And this is where you put a program in.
+[12:08] So let's see if this works.
+[12:10] This is a program.
+[12:12] And up here is our memory.
+[12:14] So we have a bunch of memory locations, 3456, 3457.
+[12:18] And at each of these memory locations,
+[12:20] we have some values stored, prefilled.
+[12:24] So when we first run this program, what ends up happening
+[12:28] is that the interpreter sees the first instruction,
+[12:31] Add, the values at 3456 and 3457 together.
+[12:35] So it goes to these memory locations here,
+[12:38] grabs the 3 and the 4, and sends them
+[12:40] to the Arithmetic Logic Unit.
+[12:42] The ALU knows how to do the addition.
+[12:44] So it adds 3 plus 4, 7, and sends the result back here.
+[12:49] Now, we never told it to store that result anywhere.
+[12:52] But the next instruction says Store
+[12:54] the value you just got back from the ALU
+[12:57] at this memory location, 3458.
+[12:59] So the next step basically takes that 7
+[13:04] and stores it at memory location 3458.
+[13:08] Super tedious-- all we did was add 3 plus 4.
+[13:12] We do that again.
+[13:14] We add the values at 7889 and 7890.
+[13:18] So it goes in the memory.
+[13:19] It grabs the 5 and the 2, sends it to the ALU.
+[13:23] The ALU calculates it as 7, brings it back,
+[13:26] and then we store that in location 7891.
+[13:32] And then after that, all we've done is two additions.
+[13:34] And then the next instruction says Compare the values
+[13:38] at memory locations 3458 and 7891.
+[13:41] So we're going to compare the 7 with the 7.
+[13:45] The ALU again does this comparison and says,
+[13:49] all right, well, 7 and 7 are equivalent.
+[13:51] So this is true or whatever it wants to give back
+[13:54] to the interpreter.
+[13:56] And then the last instruction here we
+[13:59] have is Print the result of that comparison.
+[14:01] So we print True because they were equal.
+[14:04] Again, super high level, but it kind of
+[14:06] gives you an appreciation for programming languages
+[14:10] these days.
+[14:10] This is very tedious to write if we had to write programs
+[14:14] in this manner.
+[14:16] Alan Turing a long time ago showed
+[14:17] that you can compute anything with actually
+[14:20] an even more basic set of primitives,
+[14:22] not addition, subtraction.
+[14:23] But instead, with a tape, you would actually
+[14:26] have six primitives-- move the tape left, move the tape right,
+[14:29] read the value at the tape, put a value on the tape,
+[14:33] erase the value from the tape, and no operation.
+[14:38] And so since he showed this what the result of it actually was
+[14:43] is down here.
+[14:46] Anything computable in one language
+[14:48] is computable in any other programming language.
+[14:50] So if we had some program written in Java,
+[14:53] that basically boils down to something super
+[14:57] long but something that is made up of these six primitives.
+[15:02] That means that if we boil down this program to these six
+[15:05] primitives, we can build back up the same program
+[15:08] in a completely different language.
+[15:10] And that's really powerful.
+[15:11] That's a really cool statement.
+[15:14] Now, we're not going to be working with those primitives.
+[15:17] We're going to be using the Python primitives, which
+[15:21] are more convenient, and they allow
+[15:23] us to do a lot more things in much less time.
+[15:26] I'm going to do a little comparison
+[15:28] as we talk about the primitives of Python with English.
+[15:32] So in English, some of the primitives might be words
+[15:36] or even we can do letters or characters.
+[15:38] But we can say it's words.
+[15:41] With characters, we can build up words.
+[15:43] With words, we can build up sentences.
+[15:44] With sentences, we can build up stories.
+[15:46] With stories, we can build up books and things like that.
+[15:50] In programming languages, the primitives
+[15:52] are numbers, sequences of characters, operators
+[15:58] like addition, multiplication, division,
+[16:04] checking for equality, checking that something is greater
+[16:07] than, things like that.
+[16:09] So once we have these primitives in a language,
+[16:12] we can start to build up the syntax of the language.
+[16:15] So in English, having something like noun and noun and noun
+[16:20] doesn't make any sense.
+[16:22] Cat dog boy doesn't make much sense.
+[16:23] It's not syntactically valid.
+[16:26] But noun verb noun is syntactically valid.
+[16:31] Similarly, in programming languages,
+[16:33] we can have two objects kind of side by side.
+[16:37] So here, this is a sequence of characters h and i.
+[16:41] And this is the number 5 right beside that sequence
+[16:43] of characters.
+[16:45] But that doesn't make any sense, right?
+[16:47] What does it mean to have this sequence of characters
+[16:49] and that number right beside it?
+[16:50] It has no meaning in Python.
+[16:52] Instead, what we have to do is we
+[16:54] have to add an operator in between these two objects.
+[16:57] So here we add a little star operator
+[16:59] in between the sequence of characters "hi"
+[17:01] and the number 5.
+[17:02] And in Python, the meaning to this
+[17:05] is I want to repeat the sequence of characters "hi,"
+[17:08] h-i, five times.
+[17:09] So this would basically give me hi, hi, hi, hi, hi.
+[17:13] So once we have sentences in English
+[17:17] and expressions that are syntactically valid,
+[17:21] we can now talk about the static semantics of the language.
+[17:24] So in English, saying something like "I are hungry"
+[17:27] is syntactically correct, but it's not static--
+[17:32] it's not-- sorry, it doesn't have good static semantics.
+[17:37] There's no meaning-- there is no meaning to that because the
+[17:41] "are" is for you or plural.
+[17:44] Similarly, in programming languages,
+[17:46] and this will differ depending on what programming language
+[17:49] you use--
+[17:51] here, in the previous slide, we saw
+[17:53] that you can use the star operator between the sequence
+[17:56] of characters and the number.
+[17:58] And that meant repeat that sequence many times.
+[18:01] But if we use a plus operator in between the sequence
+[18:04] of characters and a number, that doesn't
+[18:07] have any meaning in Python.
+[18:10] So it has a static semantic error,
+[18:12] even though it's syntactically valid, right?
+[18:14] We have operator-- sorry, object operator object.
+[18:21] So, so far, we've been able to find really nice parallels
+[18:24] with English, the English language and the programming
+[18:28] languages.
+[18:28] But this is kind of where things break down,
+[18:30] when we talk about the semantics of a language.
+[18:33] So in English, you can have many different meanings.
+[18:37] The chicken is ready to eat means let's eat this chicken.
+[18:41] Or the chicken is ready to eat means the chicken wants
+[18:44] to eat something.
+[18:46] Programming languages, there is no multiple meanings
+[18:49] to a program that you write.
+[18:50] Because the computer, the machine,
+[18:53] the language follows the set of instructions to a T,
+[18:58] there is no ambiguity about what it needs to do.
+[19:01] It just follows the instructions and does
+[19:03] what it needs to do to the end, till it reaches the--
+[19:08] it terminates the program.
+[19:10] And so programs only have one meaning,
+[19:12] but the problem is it might not be the meaning
+[19:14] that you intended it to have.
+[19:17] And that's when things start to go wrong.
+[19:19] We can have syntactic errors in our program, spelling errors
+[19:24] and indentation errors, things like that.
+[19:25] And those are easy to catch.
+[19:27] Static semantic errors are 90% probably easy to catch.
+[19:31] But the problem comes in with the semantics.
+[19:35] The meaning that you intended this program to have
+[19:39] might not be what it's actually doing.
+[19:41] And that's where most of my errors happen.
+[19:44] And that's where I get super frustrated when I program.
+[19:47] And that's probably where you guys will get super frustrated
+[19:49] too because you write a program that you think
+[19:51] is doing one thing, but instead, either it crashes right away,
+[19:56] or it runs forever and doesn't really stop, or it terminates,
+[19:59] but it gives you an incorrect answer.
+[20:01] It's not what you were expecting.
+[20:02] And we'll talk about this in a few lectures.
+[20:08] So when we write programs, we're basically
+[20:10] writing sequences of definitions and commands.
+[20:14] And we're going to write these either in a file editor
+[20:17] or in a shell.
+[20:18] The first, today at least, we're writing in the shell directly.
+[20:22] And half of tomorrow, we'll write in the shell
+[20:26] because we're not really writing any--
+[20:30] we're not really writing many lines of code.
+[20:33] We're just going to be--
+[20:34] I'm just going to be showing you some really quick things
+[20:39] that we can do with the Python programming language.
+[20:42] So hopefully you all have installed the programming
+[20:45] environment.
+[20:47] This is the Code Editor.
+[20:49] So tomorrow, we'll start working in here.
+[20:51] But for today, we're really just going to work in the shell.
+[20:54] And even in the future, you can still
+[20:57] type commands in the shell.
+[20:58] I find the shell very useful if there's just something really
+[21:01] quick that I want to check, that I
+[21:04] don't want to write a program for and then run.
+[21:06] It's just like a simple command that I
+[21:08] want to check to make sure it's doing
+[21:09] what I think it's doing before I insert it in my code editor.
+[21:14] So here we have this.
+[21:19] So mine is--
+[21:20] I guess I'm using the white theme just because I find
+[21:23] it easier for you guys to see.
+[21:25] This is the file editor.
+[21:26] And this is just a bunch of expressions or--
+[21:30] yeah, a bunch of code that we're going to type in today.
+[21:32] And we're going to type it in the shell today, so the thing
+[21:36] on the right-hand side.
+[21:40] OK, so what exactly do we do when we write a program?
+[21:45] At the base of it, we are going to create
+[21:48] objects inside our programs, and we're going to manipulate them.
+[21:53] That's it.
+[21:54] That's what programming is mostly about at its core.
+[22:00] Now, when we create objects, it's
+[22:03] important-- this is kind of something
+[22:05] we're going to come back to again
+[22:06] and again in a more high-level setting.
+[22:08] But right now what I want you to understand
+[22:11] is that when we create an object, an object has a type.
+[22:16] And the type that an object has tells Python
+[22:20] the things you're allowed to do with that object.
+[22:23] So here are two examples.
+[22:25] The number 30, it's a number.
+[22:29] The type we'll talk about it in a bit.
+[22:31] The type is an integer.
+[22:32] It's a whole number.
+[22:33] But basically, what are the things
+[22:35] we can do with this integer, with this number?
+[22:37] We can add it to another number.
+[22:39] We can subtract it to another number.
+[22:40] We can take it to another power.
+[22:43] We can take some other number to this power of 30.
+[22:47] A bunch of mathematical operations,
+[22:50] as you would expect.
+[22:52] So that's pretty straightforward.
+[22:53] What about this one here, this quotation capital
+[22:57] A, lowercase a--
+[22:59] lowercase n, lowercase a quotation?
+[23:01] So this is something we'll talk about next lecture.
+[23:04] It's called a string.
+[23:05] And it's a sequence of characters.
+[23:07] The quotations tell Python it's a sequence of characters.
+[23:10] And the characters part of it are capital A, lowercase n,
+[23:13] and lowercase a.
+[23:15] The kinds of things I can do with this string
+[23:19] are not the same kinds of things I'm allowed
+[23:20] to do with the number, right?
+[23:22] If I tried to take Ana and divide it
+[23:25] by the sequence of characters Bob,
+[23:28] Python would complain very much because you
+[23:31] can't divide a string by another string,
+[23:33] a sequence of characters.
+[23:34] It doesn't make sense to divide it
+[23:35] by another sequence of characters.
+[23:37] Similarly, I can't take Ana to some power.
+[23:40] I can't multiply--
+[23:42] I can't multiply by itself, things like that.
+[23:45] But the kinds of things that I am allowed
+[23:47] to do on a sequence of characters
+[23:48] is different than the kinds of things
+[23:50] I'm allowed to do on a number.
+[23:51] So the things I can do with a sequence of characters
+[23:53] is I can say, well, what's the character
+[23:56] at the first position?
+[23:58] What's the middle character?
+[23:59] How long is the sequence of characters?
+[24:02] How many characters do I have?
+[24:04] And so now you can see that the type of the object
+[24:07] is actually really important.
+[24:08] Python uses it to know the kinds of operations
+[24:11] you're allowed to do with it.
+[24:13] And so there's actually scalar objects,
+[24:16] and these are Python's primitives, numbers
+[24:19] and truth values.
+[24:21] And there are nonscalar objects.
+[24:23] We're not talking about these yet.
+[24:24] We'll talk about these in a few lectures.
+[24:26] But these have some sort of structure.
+[24:28] So for example, a list of numbers
+[24:30] has a structure because there's a number at the beginning
+[24:33] of the list, there's a number at the end of the list,
+[24:36] things like that.
+[24:36] But a number itself doesn't have a structure.
+[24:39] It's just the number.
+[24:42] So what are the types of the scalar objects?
+[24:44] What are the types of the primitives in Python?
+[24:46] Integers, so number 5, 0, negative 100, 1 million.
+[24:52] Float is another type.
+[24:55] It represents all the real numbers, so 3.27.
+[24:58] 2.0 is a float because it has a decimal number even
+[25:02] though to us that just means 2.
+[25:04] But to Python, if you put in 2.0,
+[25:07] it says that's a type float.
+[25:09] Negative 3.14159, things like that.
+[25:12] Bool is a Boolean.
+[25:13] It represents truth values.
+[25:15] And there's only two possible values that a Boolean type has,
+[25:20] True and False.
+[25:21] And it has to be capital T True and capital F False.
+[25:26] And the last one is this NoneType type.
+[25:31] It's literally called NoneType.
+[25:33] And it has only one special value, None.
+[25:36] We're not going to talk about it for a bit,
+[25:37] but we will sometime in the future.
+[25:41] So to figure out the type of an object
+[25:43] when you create that object, you use the type command.
+[25:47] So we can say something like type parentheses.
+[25:50] And this is a command.
+[25:51] And inside the parentheses, you say, what do you
+[25:54] want to find the type of?
+[25:55] So if we do type of 7, it tells me it's an int.
+[25:59] And if you want to do the same command again,
+[26:01] I hit the up arrow, and it automatically
+[26:02] puts in what I wrote previously.
+[26:04] And then if I want to do type of 0.0,
+[26:07] it's a float because there's a decimal point.
+[26:13] So this is basically what I said.
+[26:14] So we type this in the shell.
+[26:16] And the shell tells us what the output is.
+[26:23] So just to reiterate, int, float, bool,
+[26:28] and NoneType are types of objects.
+[26:31] And there can be many different objects
+[26:34] you can create of that type.
+[26:36] So if you think about it, ints and floats,
+[26:38] we basically have an infinite number
+[26:41] of objects we can create of those types
+[26:44] because we can have 0, 1, 2, 3, 100, 200, 300, 1 million,
+[26:48] and all the negatives.
+[26:49] There's almost an infinite number of values or objects
+[26:54] that we can create of type int and float.
+[26:56] But bool, there's only two, the truth values True or False.
+[27:01] And the NoneType, there's only one, this None.
+[27:04] So that's the type, and these are the possible values,
+[27:07] possible objects we can create.
+[27:11] You try it.
+[27:12] So you can just yell out the answers.
+[27:14] There's nothing to type unless you want to check yourself so
+[27:17] what is the type of 1234?
+[27:20] AUDIENCE: Int.
+[27:21] ANA BELL: Int.
+[27:22] Type of 8.99?
+[27:24] Float.
+[27:25] Type of 9.0?
+[27:27] Float.
+[27:27] Type of True?
+[27:29] Bool.
+[27:30] And type of False?
+[27:31] Bool.
+[27:32] Perfect.
+[27:33] If you ever wonder what the type of something is,
+[27:35] you type it in here.
+[27:37] You guys are doing well.
+[27:38] Type is bool.
+[27:39] Type of lowercase t true is an error,
+[27:43] just wanted to point that out just to reiterate the fact
+[27:46] that capitalization matters in Python.
+[27:49] This is our first error, by the way, guys.
+[27:51] Very exciting.
+[27:52] The error is a NameError, and this is
+[27:55] the message associated with it.
+[28:00] You also know that it's something special in Python
+[28:04] when you have color-coded stuff.
+[28:06] So you see capital T True, capital F False are
+[28:10] this dark blue here, whereas anything
+[28:13] that's not special in Python is just black.
+[28:17] So type is a special command.
+[28:19] This is a float, so you see they're color coded.
+[28:23] OK.
+[28:25] So once we create objects, one thing
+[28:27] we can do with these objects is to cast them
+[28:30] to a different type.
+[28:31] Now, this is a little bit maybe confusing
+[28:36] because we're not actually changing the object once we've
+[28:39] created it.
+[28:40] So once we create the integer 3, it's there in memory.
+[28:46] If we cast that integer to a float version of it,
+[28:49] we're creating a new object in memory.
+[28:52] We're not changing the 3.
+[28:53] The 3 already exists.
+[28:55] We're just getting the float version of it
+[28:57] and storing it as a new object in memory.
+[29:00] So when we do float 3, this is a command
+[29:03] that gets for me the float version of the integer 3.
+[29:08] So that will give me 3.0.
+[29:10] So for example, this is what I had, float 3.
+[29:16] The output is 3.0.
+[29:18] If I do int of 5.2, it truncates it,
+[29:26] and it gives me the integer portion of this float.
+[29:29] If I do int of 5.9, it still truncates it
+[29:33] and gives me the integer version of this float.
+[29:35] It doesn't round.
+[29:37] I'm just asking for the integer version of this float.
+[29:42] Some operations like round is an operation
+[29:45] we can do has an implicit cast in it.
+[29:48] So if I round 5.9, it's actually going to round it to 6.0
+[29:53] and then cast it to an integer.
+[29:55] So notice it doesn't give me as an output 6.0.
+[29:58] It then rounds it to just six.
+[30:03] So that's basically what I said in the example.
+[30:08] So let's have you try this.
+[30:10] What are the types of the following?
+[30:12] I don't need the values but the types.
+[30:14] So if I get type of float of 123, what is the type of that?
+[30:23] Float, yeah, exactly.
+[30:24] Yep.
+[30:26] What if I round 7.9?
+[30:28] What's the type of the result?
+[30:30] Int, yep.
+[30:31] What if I create a float of the round of 7.2?
+[30:35] AUDIENCE: Float.
+[30:36] ANA BELL: Yes, good.
+[30:37] Float would be 7.0.
+[30:39] And the int of 7.2?
+[30:41] AUDIENCE: 7.
+[30:42] Int.
+[30:43] ANA BELL: Int, yes, exactly.
+[30:45] I want the type not the value.
+[30:46] And the int of 7.9 is an int, exactly.
+[30:51] Awesome, good.
+[30:54] OK, so we've created a bunch of objects.
+[30:57] We know that we can create a bunch of objects
+[30:58] in our programs.
+[30:59] What do we do with them?
+[31:01] Well, we can combine them into expressions.
+[31:05] So let's say we have 3 plus 2.
+[31:08] I've got object, operator, object.
+[31:11] Cool, syntactically valid in Python
+[31:13] and has no static semantic error.
+[31:15] So if I do that in Python, it's going to be OK.
+[31:21] 3 plus 2, 5.
+[31:25] And the type of 3 plus 2 is an integer.
+[31:31] So basically what I've done here,
+[31:32] I've put an expression within this type command.
+[31:38] And that's OK.
+[31:39] That's, in fact, encouraged in Python.
+[31:41] You don't just want to calculate and then stick in.
+[31:44] That would be very, very tedious.
+[31:46] So you can insert expressions in many, many different places.
+[31:50] So here we have 3 plus 2, 5 divided by 3.
+[31:53] Again, we've got 5 divided by 3 has this decimal value.
+[31:56] And the result has a float--
+[31:59] is of type float.
+[32:01] So the important thing to remember
+[32:03] when we're doing expressions is Python reads the expression,
+[32:08] but it does not store the expression in memory.
+[32:12] What it does is it reads the expression,
+[32:15] evaluates it to one single value,
+[32:18] and then it stores the result value in memory.
+[32:22] So it never stores the expression.
+[32:23] It evaluates the expression and then stores the value.
+[32:27] And so this is the syntax for an expression-- object, operator,
+[32:30] object, as we just saw.
+[32:33] And that's really-- and the idea I said before,
+[32:36] where Python stores values of expressions,
+[32:40] not the expressions themselves, is really, really important.
+[32:45] So this is my first big idea slide.
+[32:48] I decided to insert these because I
+[32:50] think they stress the importance of several concepts.
+[32:53] So I hope this is one.
+[32:55] So we're taking expressions.
+[32:57] They can be as complex as you'd like.
+[32:59] We can use parentheses, a bunch of-- it
+[33:01] doesn't just have to be object, operator, object.
+[33:05] It can be more complex than that.
+[33:07] But basically, however complex that expression
+[33:10] is, we evaluate it, and we replace it with one value.
+[33:14] And the expression can be something like this.
+[33:18] It doesn't just have to be something that's mathematical.
+[33:20] This was a mathematical expression,
+[33:22] but this is also an expression.
+[33:24] And it evaluates.
+[33:25] So this entire thing evaluates to this word, this word which
+[33:31] represents the type integer.
+[33:34] So here are some more examples.
+[33:36] 3 plus 2, again.
+[33:39] We've got these examples with the parentheses,
+[33:42] 4 plus 2 times 6 minus 1 obviously
+[33:44] gives us the number, 35.
+[33:46] And then we can insert expressions wherever we'd like.
+[33:49] So here I'm inserting that specific expression
+[33:51] in the type command.
+[33:54] And this is also an expression, like I just said.
+[33:56] And its result is int.
+[34:00] And similarly, we can also insert that expression here.
+[34:04] And then we can wrap that around cast.
+[34:06] And it gives us a float.
+[34:08] Yes?
+[34:09] AUDIENCE: So when you're inserting expressions
+[34:11] [INAUDIBLE] include the operators--
+[34:15] [INAUDIBLE] operators in?
+[34:16] ANA BELL: When you're inserting-- sorry,
+[34:17] when you're inserting what?
+[34:19] AUDIENCE: Well, since you said they're expressions,
+[34:21] and you said that you need like object, operator, object,
+[34:24] expression, type.
+[34:25] What would be the operators in this case?
+[34:28] ANA BELL: Oh, I see.
+[34:30] AUDIENCE: How are they defined?
+[34:31] ANA BELL: Yeah, that's a good-- that's a good question.
+[34:34] So in this particular case, the type and the float are not--
+[34:41] there is no operator I guess in this particular case.
+[34:44] It's more like a command that gives us an output.
+[34:48] But there is still some--
+[34:51] there is still an output that it gives us.
+[34:54] So we can then take the result of this
+[34:56] and save it somewhere else.
+[35:00] Sorry, yeah, I guess the example I gave on the previous slide
+[35:04] was just an example of an expression
+[35:06] where we could do object, operator, object.
+[35:08] Yeah.
+[35:14] Yeah, so when we have these--
+[35:16] I guess it works for mathematical expressions.
+[35:19] Mathematical expressions work left to right, just
+[35:21] like in math.
+[35:22] Parentheses can override certain precedents.
+[35:29] If we have commands that have computations,
+[35:33] then we have this command with the parentheses.
+[35:36] And we evaluate what's inside the parentheses first.
+[35:39] So we work our way in to out in that particular case.
+[35:45] So here are some examples.
+[35:46] Let's have you try these.
+[35:47] So we can type these in our console.
+[35:50] What are the values of the following expressions?
+[35:53] So 13 minus 4 divided by 12 times 12.
+[35:57] So we can try that.
+[36:03] I don't know off the top of my head,
+[36:04] so we'll have to type it in.
+[36:05] 0.0625, OK.
+[36:07] So the value of that expression is a float, right?
+[36:10] 0.0625.
+[36:12] What's the value of the expression type 4 times 3?
+[36:17] AUDIENCE: Int.
+[36:18] ANA BELL: Int, yeah.
+[36:19] What about the type of the expression 4.0 times 3?
+[36:23] AUDIENCE: Float.
+[36:24] ANA BELL: Yes, exactly.
+[36:26] That's very good.
+[36:27] So type of 4 times 3 is int.
+[36:30] But 4.0 times 3 is a float.
+[36:32] Good.
+[36:33] And then what about int of a half or of 1 over 2?
+[36:40] AUDIENCE: So it's 0.
+[36:42] ANA BELL: Yeah, exactly, it's 0.
+[36:45] Yep, because it's 0.5, and we truncate to 0.
+[36:50] The reason I had this here is because it leads nicely
+[36:52] into this slide.
+[36:54] You don't have to memorize these rules.
+[36:56] You can always check it out in the console.
+[36:59] But there are some rules for the resulting
+[37:01] types when we do operations.
+[37:03] So when we do operations with numbers,
+[37:06] addition, subtraction, and multiplication always
+[37:11] yield an integer if both of the operators are integers.
+[37:15] If one is a float or both are floats,
+[37:17] then it gives me a float.
+[37:19] Division is different.
+[37:20] No matter what types you divide, you will always get a float.
+[37:27] Now what about this // and this percent?
+[37:30] These are actually useful operations.
+[37:32] They kind of go hand in hand with division.
+[37:35] So when I do 5 divided by 3, it's this 1.667.
+[37:41] // is basically a floor or getting the integer portion
+[37:48] of the division.
+[37:49] So 5//3 gives me one.
+[37:52] It truncates the fraction.
+[37:57] The percent gives me the remainder.
+[38:01] So 5%3 gives me the remainder when I divide 5 by 3.
+[38:05] So it's going to give me-- give it to me in a whole number.
+[38:09] So that's going to be 2 because there's 2 left over when
+[38:12] I divide 5 by 3.
+[38:15] So these are pretty useful operations,
+[38:17] the // and the percent, when we do mathematical programs.
+[38:23] The last thing is the ** is how we
+[38:25] denote power, exponentiation, kind of different
+[38:30] than you might be used to in math.
+[38:32] So 2 to the power of 3, 8.
+[38:36] 2 to the power of 3.0, 8.0.
+[38:39] And the rules for integer division, percent,
+[38:45] and exponentiation are just like addition, subtraction,
+[38:48] multiplication.
+[38:49] If one is a float, then the result will be a float as well.
+[38:57] Yeah.
+[39:00] OK, and we talked about the type of output.
+[39:04] So I think I briefly mentioned this.
+[39:06] The operator precedence is exponentiation and then
+[39:09] multiplication, division, percent or remainder
+[39:12] at the next level, and then addition,
+[39:14] subtraction at the bottom.
+[39:15] But you can always override these using parentheses.
+[39:20] OK, questions so far before we move on?
+[39:24] Yes.
+[39:25] AUDIENCE: So why does division-- why does it always
+[39:27] result in float if you have 9 by 3
+[39:30] and that's [INAUDIBLE] why does it [INAUDIBLE]??
+[39:32] ANA BELL: Yeah, so the question is, why does it always
+[39:34] result in a float?
+[39:36] If it didn't, I think it would the operation itself would have
+[39:40] to do extra work to figure out whether it's a whole number
+[39:43] or not.
+[39:44] So I think it's just easier that it gives us always a float,
+[39:49] I guess.
+[39:50] Previous versions of Python, the / was actually,
+[39:54] I think, integer division, which is super counterintuitive
+[39:58] because you would use that in your program.
+[40:00] And then you would basically integer divide,
+[40:01] and things would go wrong.
+[40:03] But again, just a design choice on behalf of the programmers.
+[40:08] Other questions so far?
+[40:11] OK, so we have a lot of objects.
+[40:15] Objects have different types, again, floats, integers,
+[40:18] Booleans.
+[40:20] What can we do with them?
+[40:22] So far, they're kind of just sitting in there,
+[40:24] and we can get properties about them.
+[40:26] But what we'd like to do is write programs,
+[40:28] basically trying to automate some things
+[40:30] about these objects, manipulate them
+[40:32] to help us achieve a more complicated and interesting
+[40:36] program.
+[40:38] So what we can do to get to that end
+[40:42] is to start assigning names to some of these objects.
+[40:48] If I create an object for pi in my program to 20 decimal places
+[40:54] somehow, and I have that number in my program,
+[40:57] that float in my program--
+[40:59] if I want to use that number in many different places
+[41:02] in my program, I'd have to copy and paste
+[41:04] it a whole bunch of times so far, which is very tedious,
+[41:10] lots of errors will happen.
+[41:12] I don't want to do that.
+[41:13] So instead what I can do is I can give a name
+[41:16] to this ridiculously long value of pi called pi.
+[41:21] And then I can just use this name anywhere
+[41:23] I want to grab that ridiculously long value for pi
+[41:26] in my program.
+[41:27] It's a lot easier to read.
+[41:29] It's a lot easier for me to write this program.
+[41:32] And it leads to a really nice and neat program.
+[41:38] So what we can do is we can start
+[41:40] saying that the float 0.001 will be referenced by the name
+[41:45] "small" or the 100.4 will be referenced by the name "temp."
+[41:52] So what we want to do is create these things called variables.
+[41:56] And a variable is different in computer science
+[42:00] from a mathematical variable or variables
+[42:02] that you've known so far in math.
+[42:04] So math variables come back to the idea
+[42:06] of declarative knowledge, a declarative statement.
+[42:09] You can have something like a plus b is equal to b minus 1
+[42:12] in math, or x is equal to-- or x times x is equal to y,
+[42:16] and that's perfectly OK.
+[42:19] In math, we basically say that variable x represents
+[42:22] all the square roots of y.
+[42:24] That's not going to fly in computer science.
+[42:27] In computer science, we don't have--
+[42:30] we don't do declarative knowledge.
+[42:32] We do imperative knowledge.
+[42:33] And so what we're working with in computer science
+[42:35] is a bunch of assignment statements.
+[42:39] So what we can do in computer science
+[42:42] is we're going to basically bind a value to a variable.
+[42:47] So we're going to say this variable name is
+[42:49] bound to this value.
+[42:50] Every time I want to grab this value,
+[42:52] I'm going to invoke this variable name.
+[42:55] So here are some examples.
+[42:56] I've got a is equal to b plus 1.
+[42:59] The thing on the right-hand side will evaluate to some value
+[43:03] as long as I have something that b has a value for.
+[43:09] I've got here m is equal to 10.
+[43:11] So m is a variable.
+[43:12] Its value is 10.
+[43:14] I've got F is equal to m times 9.98.
+[43:19] So again, I have an expression on the right-hand side,
+[43:21] and that's OK.
+[43:22] I'm going to use the value of 10, so F's value will be 99.8.
+[43:27] Yeah.
+[43:28] AUDIENCE: Can you put it so that for F--
+[43:32] is it like this one value of m?
+[43:34] Or can you have it so it's going to be
+[43:35] whatever m assigned recently?
+[43:38] ANA BELL: Yeah.
+[43:38] The question is, can you have m whatever it recently is?
+[43:42] So in this particular case, I just have these two lines.
+[43:45] And m will be whatever 10 is.
+[43:47] But we'll see in a couple lectures that we can write
+[43:51] a loop where you change m.
+[43:53] And then every time you change m, you immediately calculate F.
+[43:58] And then it'll calculate F based on the new value of m.
+[44:01] But if we just have these two lines, that's all there is.
+[44:05] It just uses 10.
+[44:07] Was there another question?
+[44:11] So in computer science, you have only one variable
+[44:15] to the left of this equal sign, called the assignment operator.
+[44:18] And you have a value to the right-hand side
+[44:21] of the equal sign, the assignment operator.
+[44:24] So one variable basically maps to or binds to one value.
+[44:29] So the equal sign is an assignment statement.
+[44:34] It's not equality.
+[44:35] It's not a solve for x type of situation.
+[44:37] It's just an assignment.
+[44:39] It binds this name to this value.
+[44:42] So the way that we figure out the name with the value
+[44:46] is, well, if we have this assignment statement here,
+[44:49] we first look at the right-hand side.
+[44:51] So we always start with the right-hand side.
+[44:53] And we evaluate it.
+[44:55] Remember, we have an expression on the right.
+[44:58] We have to evaluate it to one value.
+[45:00] So this will be 3.14, whatever it is, 1.159.
+[45:04] And then we take that value and bind it to the name pi.
+[45:09] So anytime I type in p-i, "pi," in my program from now on,
+[45:14] Python will automatically grab 3.14159 from memory.
+[45:18] So it's bound to that value now.
+[45:21] OK, there are some rules.
+[45:23] Did I have them on the previous one?
+[45:24] Yes, there are some rules to variable names,
+[45:32] but we'll talk about that in a bit.
+[45:33] For now, I want you to tell me if any of the following
+[45:36] are allowed.
+[45:37] If I do x is equal to 6, is that allowed in Python?
+[45:40] AUDIENCE: Yes.
+[45:41] ANA BELL: Yes, it is.
+[45:42] Good.
+[45:42] Because I have one variable name bound to one value, 6.
+[45:45] What about 6 equals x?
+[45:46] It's just backward.
+[45:47] AUDIENCE: No.
+[45:48] ANA BELL: OK, good.
+[45:49] 6 equals x is bad, syntax error.
+[45:53] How about x times y equals 3 plus 4?
+[45:56] AUDIENCE: No.
+[45:57] ANA BELL: No, exactly, because the thing on the left
+[45:59] has an operator in it.
+[46:00] And operators are special.
+[46:02] So it can't have-- you can't have a variable with that *
+[46:06] as a name.
+[46:06] How about xy equals 3 plus 4?
+[46:09] AUDIENCE: Yes.
+[46:10] ANA BELL: Allowed, yes, exactly.
+[46:11] I was hoping to get you guys with that, but I didn't.
+[46:14] Xy equals 3 plus 4 is OK.
+[46:17] There was no error.
+[46:18] And then I can invoke the name of the variable I just
+[46:21] created simply by typing it in.
+[46:23] So if I type in xy, it gives me 7.
+[46:27] And then I can do operations with it, xy plus 1 is 8.
+[46:32] Yeah.
+[46:32] AUDIENCE: Before you were putting the strings
+[46:34] with apostrophes.
+[46:35] So wouldn't you need that?
+[46:37] ANA BELL: So those are strings, right, sequences of characters.
+[46:40] Here, these are variables.
+[46:42] So these are names that I am giving as a variable.
+[46:47] Yeah, that's a great question.
+[46:48] So this is going to be a string.
+[46:51] And you notice it changed color.
+[46:52] It has some meaning in Python.
+[46:55] But xy is a variable that I create.
+[47:03] OK, so why do we want to give names to variables?
+[47:08] Because as I showed you with the pi example,
+[47:10] it's a lot easier to write readable code
+[47:14] if you have variable names within your programs.
+[47:18] So when you grab--
+[47:20] when you write programs, it's important to choose
+[47:23] variable names wisely.
+[47:25] You don't want to use just single letters.
+[47:27] You don't want to name it something
+[47:28] that doesn't have something to do with the program you're
+[47:31] writing, because you're going to want
+[47:33] to reread these programs sometime in the future.
+[47:36] Or others might want to read your programs sometime
+[47:39] in the future.
+[47:40] So here's an example of a nice program.
+[47:43] It's just basically four assignment statements
+[47:46] that do some calculations.
+[47:48] The first line of the program is not really a line.
+[47:51] It's called a comment.
+[47:52] You can have as many of these as you like.
+[47:54] They start with a hash.
+[47:56] It's a line that starts with a hash.
+[47:57] And it's basically a text that you
+[48:00] write that helps you or others figure out what
+[48:05] the code is supposed to do.
+[48:07] And usually we comment large chunks of code at a time,
+[48:10] not line by line.
+[48:13] Then we have these four assignment statements.
+[48:17] So here I'm defining variable named pi bound to the value
+[48:22] here, so not the division but 3.14159.
+[48:25] Variable named radius bound to this float 2.2.
+[48:28] And then I have a variable named area
+[48:30] which is bound to the result of this expression.
+[48:34] So when Python sees my pi and my radius,
+[48:38] it grabs them from memory, replaces them with the values,
+[48:42] evaluates the expression, grabs that one
+[48:45] value that we evaluated to 15-point-something, whatever
+[48:49] this is, and binds the 15-point-something to the name
+[48:52] area.
+[48:54] Same with circumference.
+[48:59] Code style is something that we're actually
+[49:01] going to look at in your problem sets.
+[49:03] So I just wanted to quickly talk about that.
+[49:05] Here is a program that has really bad style.
+[49:09] Actually, that shouldn't be meh.
+[49:10] It should be terrible or something like that.
+[49:13] But in case you haven't noticed, it's
+[49:15] the same program as on the previous slide.
+[49:17] But if I gave you this program straight off the bat,
+[49:20] you probably wouldn't know what it's doing.
+[49:23] It's reusing 355 over 113 twice here.
+[49:27] It's using just a and c as variable names.
+[49:30] Its description is "do calculations."
+[49:33] So pretty bad.
+[49:35] This is a little bit better.
+[49:36] I've recognized that 355 over 113 is being used twice.
+[49:40] So I'm saving it as a variable.
+[49:43] But my variables are still single characters.
+[49:47] And my comments are pretty bad.
+[49:51] I'm basically saying what the code is doing.
+[49:54] Please don't do that.
+[49:56] We can see that a equals p times r times r.
+[50:01] I see that I'm multiplying p with r squared.
+[50:03] I don't need to read that in English.
+[50:07] What I would like to see is a comment like this.
+[50:10] Here I'm commenting a chunk of code.
+[50:13] And someone who doesn't want to read this chunk of code
+[50:17] just reads the comment, and I already
+[50:19] know that I'm calculating the area and circumference using
+[50:21] an approximation for pi.
+[50:23] That's a pretty nice comment there and good descriptive
+[50:27] names and all that.
+[50:31] So we can actually-- once we create an object,
+[50:34] a variable-- sorry, once we create an object and bind it
+[50:37] to a variable, we can change the bindings.
+[50:41] So we can take that variable name
+[50:43] and bind it to a completely different value.
+[50:46] This might not be useful right now,
+[50:49] but it will be useful when we introduce
+[50:53] control flow in our programs.
+[50:55] So to rebind a variable what that means is
+[50:59] we're going to take the name, we're
+[51:01] going to lose the binding to the previous value,
+[51:03] and we're going to rebind it to a new value.
+[51:05] So I'm going to show you how this looks like in memory.
+[51:08] I'm going to use this sort of cloud picture
+[51:11] to represent what happens behind the scenes
+[51:14] whenever we write programs.
+[51:16] And it's like a little animation to help you understand line
+[51:18] by line what's going on.
+[51:20] So here we have pi equals 3.14.
+[51:24] So the green 3.14 is my value in memory.
+[51:27] Cloud is memory.
+[51:28] That's my value in memory.
+[51:29] And it's bound to this name pi.
+[51:32] So this is my variable name.
+[51:35] The next line, radius equals 2.2, same thing.
+[51:38] I've got 2.2 as my value in memory, my object.
+[51:41] And radius is the name for that object.
+[51:44] Area equals pi times radius squared.
+[51:47] So what happens behind the scenes
+[51:49] is it calculates this value.
+[51:51] It doesn't store the expression.
+[51:52] It stores the value resulting from the calculation,
+[51:55] and then it saves it--
+[51:58] or binds it to the name area.
+[52:01] OK, everything OK so far?
+[52:03] We've seen this code before.
+[52:04] Cool.
+[52:04] So now what happens when we do this,
+[52:06] radius equals radius plus 1?
+[52:09] In math, that would say 0 equals 1.
+[52:15] But we're not in math here.
+[52:16] We're in computer science, and this is perfectly valid.
+[52:20] We're following the rule when we have an assignment that
+[52:25] says look at the right-hand side first and evaluate it
+[52:29] and then bind it to the left-hand side.
+[52:32] So if we look at the right-hand side first, we see radius.
+[52:37] Well, what's the value?
+[52:38] 2.2.
+[52:40] We see add 1 to it, 3.2.
+[52:43] Save that in memory.
+[52:45] And then we see the assignment.
+[52:47] Now save it with the name radius.
+[52:52] OK, so we can only have one variable assigned
+[52:56] to one value at a time.
+[52:58] This is not math.
+[52:59] This is computer science.
+[53:00] So you can only have radius point to one thing at a time.
+[53:05] With this line of code, radius equals radius plus 1.
+[53:08] We've lost the binding to 2.2, this object in memory,
+[53:12] and we've rebound it to the value 3.2.
+[53:17] And that's perfectly fine.
+[53:19] 2.2 is now just sitting in memory.
+[53:21] We can't get back to it unless we say maybe radius equals 2.2.
+[53:25] It just sits in memory and then might
+[53:27] be collected later on by-- or reclaimed
+[53:29] by garbage collection or something like that.
+[53:31] But for now, we can't get back to it.
+[53:34] Now, what's the value for area at the end of these lines?
+[53:39] Well, according to this, it's 15.1976.
+[53:43] So it's using the old 2.2 value for radius.
+[53:47] And that's OK because the program never told--
+[53:52] never had a line that said recalculate area
+[53:55] after we changed the radius.
+[53:59] It's just following, dumb, line by line.
+[54:02] It doesn't know that, hey, if I change the radius,
+[54:05] the user might want the area changed.
+[54:08] It doesn't make those connections.
+[54:09] It's just following instructions.
+[54:12] And that's OK.
+[54:13] If we want it to change the area,
+[54:15] we would have to copy this line and paste it
+[54:18] after we've changed the radius.
+[54:20] And then the area would change as well.
+[54:24] Does that make sense?
+[54:25] That's kind of an important part of this lecture.
+[54:28] OK, cool.
+[54:30] So big idea here is our lines are evaluated one
+[54:33] after the other.
+[54:34] We're not skipping.
+[54:35] We're not repeating things.
+[54:36] That's something we're going to learn about later.
+[54:38] But for now, line by line.
+[54:41] So here's a little you try it.
+[54:44] These three lines are executed in order.
+[54:46] What are the values for meters and feet
+[54:49] variables at each line?
+[54:51] So how about at the first line, what's the value for meters
+[54:54] after we execute the first line?
+[54:57] 100.
+[54:57] What about feet?
+[55:01] So at the end of the first line, there is no value for feet yet.
+[55:05] How about after the second line?
+[55:07] 328.08.
+[55:09] Right?
+[55:09] How about the value for meters?
+[55:11] AUDIENCE: 100.
+[55:12] ANA BELL: 100 still.
+[55:13] And what about after the third line?
+[55:15] I'm changing meters to 200.
+[55:20] Exactly, yeah.
+[55:21] Meters is 200, but feet is still 328.08.
+[55:26] And this is something I want to show you guys today.
+[55:29] And we're going to use this Python
+[55:31] Tutor a lot more in the future.
+[55:34] Python Tutor is a nice website that allows
+[55:37] you to step in your code--
+[55:39] step through your code step by step.
+[55:41] So at each line that you execute,
+[55:44] you get to see the values of all the variables in the code.
+[55:47] It's a very useful debugging tool.
+[55:49] I hope you'll try it out today and on Monday, maybe,
+[55:52] for the finger exercises if you're having trouble.
+[55:55] And you can use it for quizzes to help you debug.
+[55:59] But I can just show you.
+[56:00] It's pretty simple here because it's just a step by step.
+[56:03] So we step through.
+[56:05] So the red says the line I'm going to execute.
+[56:08] Green is the line I just executed.
+[56:10] So I just executed meters 100.
+[56:12] So here I have my meters variable with the value 100.
+[56:16] Step through next.
+[56:17] So I just executed feet equals this.
+[56:19] So I now have a variable named feet with a value 328.08.
+[56:24] Meters still 100.
+[56:26] And then meters 200, feet remained 328.08.
+[56:33] So obviously, this is a pretty simple program
+[56:35] to run the Python Tutor on, but you
+[56:37] can imagine using it in more complex settings.
+[56:44] How about one more?
+[56:45] And this is my last example.
+[56:47] I want you to try to write a program that
+[56:49] swaps the values of x and y.
+[56:51] So originally-- and I'll draw this,
+[56:53] the memory diagram real quick.
+[56:55] So we have-- this is our memory.
+[56:58] We have x is bound to 1.
+[57:00] Y is bound to 2.
+[57:03] And what I want to do without saying x equals 2,
+[57:08] y equals 1, what I want to do is swap the values.
+[57:10] I want x to be associated with 2 and y to be associated with 1
+[57:14] but only using commands like this.
+[57:19] And so the code here is buggy.
+[57:22] That means it's wrong.
+[57:23] It has an error in it.
+[57:26] Well, let's step through-- let's step
+[57:28] through a little bit at a time.
+[57:29] Y equals x.
+[57:32] What do I do when y equals x here?
+[57:37] Yeah, exactly, y is going to move from 2 to 1.
+[57:43] Now, what happens when I do x equals y?
+[57:47] Yes, x stays the same.
+[57:49] My first line, y equals x, lost the binding to 2.
+[57:54] And now it's all messed up because I can't get it back.
+[57:58] So instead-- so if you didn't understand this,
+[58:00] you can click Python Tutor and just step through step
+[58:03] by step on your own.
+[58:05] But how can we fix this?
+[58:07] AUDIENCE: Create a third variable.
+[58:09] ANA BELL: Create a third variable?
+[58:11] Yeah, that's a great idea.
+[58:12] Yeah, we can create a third variable.
+[58:14] So x is 1, y is 1--
+[58:16] y is 2.
+[58:17] So we can create a third variable.
+[58:19] What do you want to make the variable equal to?
+[58:23] X or y?
+[58:25] Yeah, either one.
+[58:27] I made it y, so let's do y.
+[58:30] So here I've got a temporary variable called "temp,"
+[58:33] and I made it equal to 2.
+[58:36] And now what can I do?
+[58:41] Which one can I reassign now?
+[58:43] X equals y, or y equals x?
+[58:47] Exactly, y equals-- if I do x equals y,
+[58:49] I lose my binding to 1, and it messed up again.
+[58:53] So y equals x is OK to do.
+[58:55] So I'm going to lose the binding from y from 2
+[58:59] and bind it up to 1.
+[59:01] And now what do I do?
+[59:04] Yeah, now I can safely reassign x to temp.
+[59:10] So I can say x is equal to temp because temp points to 2.
+[59:14] And I want to make x point to 2 as well.
+[59:19] So in terms of code, that's sort of the diagram.
+[59:23] But we can write the code.
+[59:24] So you don't-- let's see.
+[59:27] We don't write it in here, but on your own,
+[59:31] you can write it in here if you'd like.
+[59:32] Or we can do it together.
+[59:33] So x is equal--
+[59:34] oops.
+[59:35] X equals 1, y equals 2.
+[59:39] And then we had temp.
+[59:41] We wanted to assign it to whatever y was.
+[59:45] So we say temp is equal to y.
+[59:48] And if you want to check the values of the variables,
+[59:50] you can just invoke the names.
+[59:52] So x is 1, y is 2, and temp should be whatever y is, 2.
+[59:59] OK, good so far.
+[60:00] So now I'm at the step here, I think, right?
+[60:07] I've just created this.
+[60:08] And then the last thing I need to do
+[60:10] is lose the binding from x to whatever temp is.
+[60:15] So I want to do this operation here,
+[60:18] which means I want to assign x to be equal to temp.
+[60:23] So now x is 2, y is 1.
+[60:29] What did I do?
+[60:32] Yeah, so this happens sometimes.
+[60:36] We can just start all over.
+[60:39] So y equals temp.
+[60:41] Sorry.
+[60:42] Temp equals y.
+[60:49] Y equals x.
+[60:52] Y is one.
+[60:53] X is 1.
+[60:54] And then x equals temp.
+[60:58] Y is one, x is 2.
+[61:00] So it's OK if things go wrong.
+[61:04] They will go wrong.
+[61:05] We can just start all over in this particular case
+[61:08] by redefining our variables and just
+[61:10] trying it out all over again.
+[61:11] So that's kind of what the shell is for.
+[61:13] That's what I use it for.
+[61:14] That's what we're going to use it for in the future,
+[61:16] just to do quick things like this and also things
+[61:20] like checking the types and other commands we've
+[61:24] done earlier.
+[61:27] OK, so any questions before we do the summary?
+[61:30] Was this all right pace or was it too fast?
+[61:33] Or it was OK?
+[61:35] OK, good.
+[61:36] Thumbs up is good.
+[61:37] So let's do a quick summary.
+[61:40] We saw that we can create programs
+[61:43] by manipulating objects.
+[61:45] We created objects in Python.
+[61:47] And we saw that objects have a particular type.
+[61:50] The type that the object has tells Python the things
+[61:53] that you can do with that object.
+[61:57] We can combine objects in expressions.
+[62:00] And these expressions evaluate or boil down
+[62:04] to one particular value.
+[62:06] Objects or values can be stored in variables.
+[62:09] And these variables allow us to access these values
+[62:13] with nicer names later on in our program.
+[62:15] And then we're able to write neater, more legible programs
+[62:20] as well.
+[62:21] So the equal sign--
+[62:22] I showed you a couple of differences between math
+[62:25] and computer science.
+[62:26] The equal sign was one notable difference.
+[62:29] The equal sign in math is declarative,
+[62:31] and the equal sign in computer science is an assignment.
+[62:34] You're basically saying this is associated with this.
+[62:38] And we're not doing any sort of equality in computer science.
+[62:44] And yes, computers do what you tell them to do.
+[62:48] That's kind of the big thing here.
+[62:51] Line by line, it executes starting from the top,
+[62:54] goes line by line.
+[62:55] So far, we haven't seen any places where
+[62:58] the computer makes a decision.
+[63:00] But next lecture, we will see how
+[63:02] we can insert decision points in our programs
+[63:06] for the computer to either execute one set of code
+[63:10] or another set of code.
+[63:12] All right, so that's the end of today's lecture.
+[63:14] Thank you all for joining.
+[63:16] I will see you on Monday.
