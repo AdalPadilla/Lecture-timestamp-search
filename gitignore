@@ -1,0 +1,4 @@
+data/
+results_per_query.csv
+__pycache__/
+*.npy
