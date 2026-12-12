@@ -1,6 +1,6 @@
 # Lecture Timestamp Search
 
-This project is a search engine for lecture videos. Type in a topic and the project gives you back the timestamps (as links) when that topic is talked about. It poses an interesting research question – does how a transcript is split up have more impact than what ranking algorithm you use? It does this by testing out 3 different ways to do the splitting combined with 3 different rankers (for a total of 9), using a hand labelled set of queries.
+This project is a search engine for lecture videos. Type in a topic and the project gives you back the timestamps (as links) when that topic is talked about. It poses an interesting research question - does how a transcript is split up have more impact than what ranking algorithm you use? It does this by testing out 3 different ways to do the splitting combined with 3 different rankers (for a total of 9), using a hand labelled set of queries.
 
 The tool uses 3 intro CS lectures all with hand-written captions:
 
@@ -10,11 +10,11 @@ The tool uses 3 intro CS lectures all with hand-written captions:
 
 ## To use the tool
 
-This project needs python 3.9+. Use `pip install -r requirements.txt` to get the necessary libraries. Then run the following python files in order: `get_transcripts.py`; `segment_lectures.py`; `make_readable.py` and finally `evaluate.py`. The transcripts are downloaded (`get_transcripts.py`) into the data folder. Then the transcripts are cleaned up and cut into 3 different ways (`segment_lectures.py` – the output files are `segments_fixed.json`, `segments_sliding.json` and `segments_sentence.json`). Then `make_readable.py` creates a timestamped transcript for each lecture (this was used for labelling). Finally, the `evaluate.py` file runs all 9 combinations vs the labels (`labels.txt`) and prints out some nice tables and creates `results_per_query.csv`.
+This project needs python 3.9+. Use `pip install -r requirements.txt` to get the necessary libraries. Then run the following python files in order: `get_transcripts.py`; `segment_lectures.py`; `make_readable.py` and finally `evaluate.py`. The transcripts are downloaded (`get_transcripts.py`) into the data folder. Then the transcripts are cleaned up and cut into 3 different ways (`segment_lectures.py` - the output files are `segments_fixed.json`, `segments_sliding.json` and `segments_sentence.json`). Then `make_readable.py` creates a timestamped transcript for each lecture (this was used for labelling). Finally, the `evaluate.py` file runs all 9 combinations vs the labels (`labels.txt`) and prints out some nice tables and creates `results_per_query.csv`.
 
-Note that the `get_transcripts.py` should be run on your local machine as youtube seems to block the request for the transcript from the cloud server. When you run `evaluate.py` for the first time it will download the minilm model (which is ~90mb). This gets embedded into each segment. These embeddings are stored in the `data/vectors_*.npy` files – so future runs are much quicker. If you rerun the `segment_lectures.py`, make sure to delete these files. The Huggingface warning regarding un-authenticated requests can be ignored. After the model is downloaded, it can be hidden by setting `HF_HUB_OFFLINE=1`.
+Note that the `get_transcripts.py` should be run on your local machine as youtube seems to block the request for the transcript from the cloud server. When you run `evaluate.py` for the first time it will download the minilm model (which is ~90mb). This gets embedded into each segment. These embeddings are stored in the `data/vectors_*.npy` files - so future runs are much quicker. If you rerun the `segment_lectures.py`, make sure to delete these files. The Huggingface warning regarding un-authenticated requests can be ignored. After the model is downloaded, it can be hidden by setting `HF_HUB_OFFLINE=1`.
 
-To start the demo use `streamlit run demo_app.py` – this opens up a webpage in your browser allowing you to pick one or all the lectures, enter a query and see the top 5 results (which are youtu.be links to the right spot in the video). Even if the topic isn't actually covered in the lecture, the top 5 will be returned.
+To start the demo use `streamlit run demo_app.py` - this opens up a webpage in your browser allowing you to pick one or all the lectures, enter a query and see the top 5 results (which are youtu.be links to the right spot in the video). Even if the topic isn't actually covered in the lecture, the top 5 will be returned.
 
 The `labels.txt` file has one line per query in the format: `query | video id | start | end` (with the times being in min:sec). If a topic is covered more than once, there will be one line per location but with the same query. There are 30 queries in total over 35 lines.
 
@@ -22,13 +22,13 @@ The `labels.txt` file has one line per query in the format: `query | video id | 
 
 The captions are downloaded via the youtube-transcript-api. They contain the text, the start time and the duration of each line. The cleaning process removes the sounds e.g. [SQUEAKING] and the speakers e.g. ANA BELL:. There is no need to add any punctuation as the captions already have this.
 
-Each segment contains the text, start time, end time and the video id. For all 3 methods the aim is to get around 30 second segments but the difference is in how the transcript is broken up. Fixed gives 360 segments averaging 81 words. Sliding gives 30 second windows moving 15 seconds each time, giving 718 segments. Sentences give 317 segments, averaging 33.7 seconds (and 92 words – 12% more).
+Each segment contains the text, start time, end time and the video id. For all 3 methods the aim is to get around 30 second segments but the difference is in how the transcript is broken up. Fixed gives 360 segments averaging 81 words. Sliding gives 30 second windows moving 15 seconds each time, giving 718 segments. Sentences give 317 segments, averaging 33.7 seconds (and 92 words - 12% more).
 
 The query is searched only in its own lecture. BM25 does keyword matching (rank_bm25 package). MiniLM does semantic matching by embedding the segments and the query (all-MiniLM-L6-v2) and scoring on cosine similarity. The hybrid ranker does min-max normalisation on both and then combines them equally (alpha = 0.5).
 
-Overlaps are removed from the ranking – this only really affects the sliding window.
+Overlaps are removed from the ranking - this only really affects the sliding window.
 
-For each query, and each combination, the evaluation looks at the rank of the first correct segment. There are 2 rules on what is correct. The first is if the segment overlaps the label (this is the lenient version). The second is if the start of the segment is within 5 secs of the start of the label (closer to what would happen in real life – the user would want the link to take them to the start of the subject matter). The metrics used are MRR (average of 1 over the rank of the first correct result) and the recalls (recall@1 and recall@5). In order to compare the effects, the script finds the difference between the best and the worst (for segmentation and for rankers) with 95% bootstrap confidence interval.
+For each query, and each combination, the evaluation looks at the rank of the first correct segment. There are 2 rules on what is correct. The first is if the segment overlaps the label (this is the lenient version). The second is if the start of the segment is within 5 secs of the start of the label (closer to what would happen in real life - the user would want the link to take them to the start of the subject matter). The metrics used are MRR (average of 1 over the rank of the first correct result) and the recalls (recall@1 and recall@5). In order to compare the effects, the script finds the difference between the best and the worst (for segmentation and for rankers) with 95% bootstrap confidence interval.
 
 ## Results
 
