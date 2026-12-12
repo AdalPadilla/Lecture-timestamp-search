@@ -37,3 +37,9 @@ The hybrid ranker was the best in all cases (under both the rules). Under the le
 ## Limitations
 
 There were only 30 queries and 3 lectures (less than the 50ish originally planned) and one labeler no agreement. Also, the queries were written from the transcript (so this may favour the BM25). There were 3 extra label-ranges added (to account for topics which were discussed in more than one place). Under the lenient rule the recall@5 is pretty close to max and therefore doesn't differentiate between the combinations. The hybrid alpha wasn't tuned. Each query has an answer in its lecture i.e. the system isn't being tested on whether it knows there isn't anything there. The strict-rule is sensitive to the exact timing (start-time) of the label.
+
+## AI Disclosure
+
+Throughout this project, our team utilized Claude as an AI assistant to support various stages of development, including project planning, Python script development, query generation, evaluation methods, and README documentation.
+
+Our team was actively involved throughout the development process, selecting the lectures, defining the project scope, implementing and testing the code, debugging errors, and reviewing the results. We also made the final decisions regarding the evaluation criteria, interpretation of results, project conclusions, and demo selection. AI served as a supplementary tool to assist our development process, while our team maintained responsibility for the project's direction, technical decisions, and final deliverables.
