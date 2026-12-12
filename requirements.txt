@@ -1,3 +1,5 @@
-pip install youtube-transcript-api
-pip install rank_bm25 sentence-transformers numpy
-pip install streamlit
+youtube-transcript-api
+rank_bm25
+sentence-transformers
+numpy
+streamlit
